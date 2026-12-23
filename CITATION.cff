@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Brown, Hickman, Sokal and Wagner conjectured in 2001 that the chromatic roots of every series-parallel graph of maximum degree k lie in a disc |z - 1| <= Ck/log k. We prove this with the optimal constant. For every Δ >= 3, every chromatic root q of a K4-minor-free graph of maximum degree at most Δ satisfies |q - 1| <= 1/ρ*_Δ, where ρ*_Δ is an explicit algebraic threshold with 1/ρ*_Δ = (1 + o(1)) Δ/ln Δ; the graphs K_2,k show that the constant 1 cannot be lowered. In particular χ_G(q) != 0 whenever Re q > Δ, which is the K4-minor-free case of Sokal's Conjecture 9.5\". The radius is exact for the weighted Potts model. The proof runs the Royle-Sokal transmissivity induction with radii graded by the degrees of both terminals through geometric means, which works because the parallel law is log-convex by Cauchy-Schwarz. We also reduce the subcubic case of Conjecture 9.5\" to a condition on 3-connected cubic bricks, verify it for K4, and settle the half-plane statement for series-parallel compositions of prisms and Möbius ladders."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/bhsw-conjecture-6-1-and-sokal-halfplane-k4-minor-free"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25552281"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25552281"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "chromatic polynomial"
+  - "chromatic roots"
+  - "series-parallel graphs"
+  - "K4-minor-free graphs"
+  - "Potts model"
+  - "Sokal's conjecture"
+references:
+  - type: article
+    title: "On the chromatic roots of generalized theta graphs"
+    authors:
+      - given-names: "Jason I."
+        family-names: "Brown"
+      - given-names: "Carl"
+        family-names: "Hickman"
+      - given-names: "Alan D."
+        family-names: "Sokal"
+      - given-names: "David G."
+        family-names: "Wagner"
+    year: 2000
+    identifiers:
+      - type: other
+        value: "arXiv:math/0012033"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/math/0012033"

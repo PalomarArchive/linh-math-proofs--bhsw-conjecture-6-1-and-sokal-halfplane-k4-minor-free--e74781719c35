@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+  description: "Brown, Hickman, Sokal and Wagner conjectured in 2001 that the chromatic roots of every series-parallel graph of maximum degree k lie in a disc |z - 1| <= Ck/log k. We prove this with the optimal constant. For every Δ >= 3, every chromatic root q of a K4-minor-free graph of maximum degree at most Δ satisfies |q - 1| <= 1/ρ*_Δ, where ρ*_Δ is an explicit algebraic threshold with 1/ρ*_Δ = (1 + o(1)) Δ/ln Δ; the graphs K_2,k show that the constant 1 cannot be lowered. In particular χ_G(q) != 0 whenever Re q > Δ, which is the K4-minor-free case of Sokal's Conjecture 9.5\". The radius is exact for the weighted Potts model. The proof runs the Royle-Sokal transmissivity induction with radii graded by the degrees of both terminals through geometric means, which works because the parallel law is log-convex by Cauchy-Schwarz. We also reduce the subcubic case of Conjecture 9.5\" to a condition on 3-connected cubic bricks, verify it for K4, and settle the half-plane statement for series-parallel compositions of prisms and Möbius ladders."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "math-ph", "math.CV"]
+  msc2020: ["05C31", "05C15", "05C83", "82B20"]
+
+sources:
+  - title: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/bhsw-conjecture-6-1-and-sokal-halfplane-k4-minor-free"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/bhsw-conjecture-6-1-and-sokal-halfplane-k4-minor-free/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "On the chromatic roots of generalized theta graphs"
+    authors:
+      - "Jason I. Brown"
+      - "Carl Hickman"
+      - "Alan D. Sokal"
+      - "David G. Wagner"
+    id: "arxiv:math/0012033"
+    type: "paper"
+    location: "https://arxiv.org/abs/math/0012033"
+    relationship: "background"
+    note: "Proves Conjecture 6.1 of Brown, Hickman, Sokal and Wagner (J. Combin. Theory Ser. B 83 (2001), arXiv:math/0012033) with the optimal asymptotic constant 1, and the K4-minor-free case of Sokal's Conjecture 9.5'' (Surveys in Combinatorics 2005, arXiv:math/0503607); disproves the suggestion after Conjecture 6.1 that K_{2,k} is extremal."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Lean formalizes Theorem A for chromatic polynomials (all edge weights -1): existence and uniqueness of ρ*_Δ in (0,1) (Lemma 2.3(1)), 1/ρ*_Δ < Δ - 1 (Lemma 2.3(2)), the Lambert-W bound (Lemma 2.3(3)), χ_G(q) != 0 for |q - 1| > 1/ρ*_Δ for every finite simple K4-minor-free graph with maximum degree at most Δ, and the consequence χ_G(q) != 0 for Re q > Δ. Checked independently using only the standard axioms."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Fable 5.2"
+        - "Claude Opus 5.5"
+        - "Gemini 4 Carbon"
+        - "Gemini Helium"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language models Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, and Gemini Helium did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the chromatic case of Theorem A is archived at https://doi.org/10.5281/zenodo.25552281."
+
+fidelity:
+  divergences: "(1) Only chromatic weights are formalized, so the target sets reduce to the point-plus-disc sets {1} ∪ closed disc of radius R_{a,b} and the antiferromagnetic stalk (Lemma 2.6) is not needed; the weighted statements (AF)/(W), Theorem A', Theorem B, Corollary B1, Propositions 3.3/3.3', Remark 3.4 and Theorems C-E are not formalized. (2) The radii are specialized to ρ = ρ*_Δ. (3) Instead of the series-parallel decomposition (SP) of Duffin, the Lean proof runs the master induction on a multigraph of effective edges and supplies the structural input by Dirac's theorem (a K4-minor-free graph with an edge has a vertex of degree at most 2). (4) Lean works with simple graphs; the paper allows multiple edges. (5) The Tribonacci value 1/ρ*_3 and Lemma 2.3(5) are not formalized."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "BHSWConj61"
+  statements:
+    - source: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+      lean: "BHSWConj61.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

@@ -1,0 +1,89 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["BhswDefs", "ComplexSteps", "ComponentMoves", "Components", "Contract", "Dirac", "Majorant", "MasterInduction", "Minor", "Multigraph", "Potts", "Radii", "Reductions", "TheoremA", "Threshold", "ThresholdBounds", "Weights", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "BhswDefs"
+roots = ["BhswDefs"]
+
+[[lean_lib]]
+name = "ComplexSteps"
+roots = ["ComplexSteps"]
+
+[[lean_lib]]
+name = "ComponentMoves"
+roots = ["ComponentMoves"]
+
+[[lean_lib]]
+name = "Components"
+roots = ["Components"]
+
+[[lean_lib]]
+name = "Contract"
+roots = ["Contract"]
+
+[[lean_lib]]
+name = "Dirac"
+roots = ["Dirac"]
+
+[[lean_lib]]
+name = "Majorant"
+roots = ["Majorant"]
+
+[[lean_lib]]
+name = "MasterInduction"
+roots = ["MasterInduction"]
+
+[[lean_lib]]
+name = "Minor"
+roots = ["Minor"]
+
+[[lean_lib]]
+name = "Multigraph"
+roots = ["Multigraph"]
+
+[[lean_lib]]
+name = "Potts"
+roots = ["Potts"]
+
+[[lean_lib]]
+name = "Radii"
+roots = ["Radii"]
+
+[[lean_lib]]
+name = "Reductions"
+roots = ["Reductions"]
+
+[[lean_lib]]
+name = "TheoremA"
+roots = ["TheoremA"]
+
+[[lean_lib]]
+name = "Threshold"
+roots = ["Threshold"]
+
+[[lean_lib]]
+name = "ThresholdBounds"
+roots = ["ThresholdBounds"]
+
+[[lean_lib]]
+name = "Weights"
+roots = ["Weights"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
