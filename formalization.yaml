@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
-  description: "Brown, Hickman, Sokal and Wagner conjectured in 2001 that the chromatic roots of every series-parallel graph of maximum degree k lie in a disc |z - 1| <= Ck/log k. We prove this with the optimal constant. For every Δ >= 3, every chromatic root q of a K4-minor-free graph of maximum degree at most Δ satisfies |q - 1| <= 1/ρ*_Δ, where ρ*_Δ is an explicit algebraic threshold with 1/ρ*_Δ = (1 + o(1)) Δ/ln Δ; the graphs K_2,k show that the constant 1 cannot be lowered. In particular χ_G(q) != 0 whenever Re q > Δ, which is the K4-minor-free case of Sokal's Conjecture 9.5\". The radius is exact for the weighted Potts model. The proof runs the Royle-Sokal transmissivity induction with radii graded by the degrees of both terminals through geometric means, which works because the parallel law is log-convex by Cauchy-Schwarz. We also reduce the subcubic case of Conjecture 9.5\" to a condition on 3-connected cubic bricks, verify it for K4, and settle the half-plane statement for series-parallel compositions of prisms and Möbius ladders."
+  name: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Asymptotic Constant"
+  description: "Brown, Hickman, Sokal and Wagner conjectured in 2001 that for some universal constant C the chromatic roots of every series-parallel graph of maximum degree k lie in |z - 1| <= Ck/log k. We prove this with C = 2 and with the optimal asymptotic leading constant 1: for Δ >= 3, the chromatic roots q of K4-minor-free graphs of maximum degree at most Δ satisfy |q - 1| <= 1/ρ*_Δ for an explicit algebraic threshold ρ*_Δ with 1/ρ*_Δ = (1 + o(1)) Δ/ln Δ; K_2,k shows that 1 cannot be lowered and that C = 1 fails. In particular χ_G(q) != 0 whenever Re q > Δ, the K4-minor-free case of Sokal's Conjecture 9.5\". The radius is exact for the Potts edge-weight class of Theorem A (real antiferromagnetic or (W) weights). The proof grades the radii of the Royle-Sokal transmissivity induction by both terminal degrees via geometric means and Cauchy-Schwarz log-convexity. We also reduce the subcubic case of Conjecture 9.5\" to 3-connected cubic bricks, verify it for K4, and settle the half-plane statement for series-parallel compositions of prisms and Möbius ladders."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C31", "05C15", "05C83", "82B20"]
 
 sources:
-  - title: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+  - title: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Asymptotic Constant"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/bhsw-conjecture-6-1-and-sokal-halfplane-k4-minor-free"
@@ -34,13 +34,22 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/math/0012033"
     relationship: "background"
-    note: "Proves Conjecture 6.1 of Brown, Hickman, Sokal and Wagner (J. Combin. Theory Ser. B 83 (2001), arXiv:math/0012033) with the optimal asymptotic constant 1, and the K4-minor-free case of Sokal's Conjecture 9.5'' (Surveys in Combinatorics 2005, arXiv:math/0503607); disproves the suggestion after Conjecture 6.1 that K_{2,k} is extremal."
+    note: "Proves Conjecture 6.1 of Brown, Hickman, Sokal and Wagner (J. Combin. Theory Ser. B 83 (2001), arXiv:math/0012033) with the uniform constant C = 2 and the optimal asymptotic leading constant 1 (the uniform bound with C = 1 is false), and the K4-minor-free case of Sokal's Conjecture 9.5'' (Surveys in Combinatorics 2005, arXiv:math/0503607); disproves the suggestion after Conjecture 6.1 that K_{2,k} is extremal."
+    license: "unknown"
+  - title: "The multivariate Tutte polynomial (alias Potts model) for graphs and matroids"
+    authors:
+      - "Alan D. Sokal"
+    id: "arxiv:math/0503607"
+    type: "paper"
+    location: "https://arxiv.org/abs/math/0503607"
+    relationship: "background"
+    note: "Surveys in Combinatorics 2005 (B. S. Webb, ed.), Cambridge Univ. Press, 2005, 173-226. Source of Sokal's Conjecture 9.5'' (every chromatic root of a loopless graph of maximum degree Δ satisfies Re q <= Δ), whose K4-minor-free case is proved here. The docstring of the byte-locked Challenge.lean attributes this conjecture to Sokal's 2001 paper; this 2005 survey is the correct source."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Lean formalizes Theorem A for chromatic polynomials (all edge weights -1): existence and uniqueness of ρ*_Δ in (0,1) (Lemma 2.3(1)), 1/ρ*_Δ < Δ - 1 (Lemma 2.3(2)), the Lambert-W bound (Lemma 2.3(3)), χ_G(q) != 0 for |q - 1| > 1/ρ*_Δ for every finite simple K4-minor-free graph with maximum degree at most Δ, and the consequence χ_G(q) != 0 for Re q > Δ. Checked independently using only the standard axioms."
+  scope: "Lean formalizes Theorem A for chromatic polynomials (all edge weights -1): existence and uniqueness of ρ*_Δ in (0,1) (Lemma 2.3(1)), 1/ρ*_Δ < Δ - 1 (Lemma 2.3(2)), the Lambert-W inequality 1/ρ*_Δ < (Δ - 1)/W((Δ - 1)/2) (the inequality part of Lemma 2.3(3); its asymptotic evaluation is not formalized), χ_G(q) != 0 for |q - 1| > 1/ρ*_Δ for every finite simple K4-minor-free graph with maximum degree at most Δ, and the consequence χ_G(q) != 0 for Re q > Δ. Checked independently using only the standard axioms."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -64,10 +73,10 @@ automation:
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "The language models Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, and Gemini Helium did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the chromatic case of Theorem A is archived at https://doi.org/10.5281/zenodo.25552281."
+  notes: "Where AI contributed: the language models Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, and Gemini Helium developed the informal proofs of all results in the Research Note (Theorems A, A' and B-E, Proposition S, Remark 3.4, Lemma 2.3 and the other lemmas, and all corollaries), wrote the Lean formalization, computed the decimal illustrations (which no proof uses), and drafted the Research Note and the Overview; the author claims no mastery of the subject. Checked in Lean (BHSWConj61.main_target, checked by Comparator with the standard axioms only): Lemma 2.3(1), Lemma 2.3(2), the Lambert-W inequality of Lemma 2.3(3), the chromatic zero-free region of Theorem A for finite simple K4-minor-free graphs of maximum degree at most Δ, and Consequence 1 (Re q > Δ). Not machine-checked: the asymptotic sharpness argument for the leading constant 1 (the asymptotic evaluation in Lemma 2.3(3) and the K_{2,k} lower bound), the uniform C = 2 bound (Lemma 2.3(5), Consequence 2), and the weighted, sharpness and subcubic results; these are informal proofs with no computer calculation in any step. The Lean proof is archived at https://doi.org/10.5281/zenodo.25552281."
 
 fidelity:
-  divergences: "(1) Only chromatic weights are formalized, so the target sets reduce to the point-plus-disc sets {1} ∪ closed disc of radius R_{a,b} and the antiferromagnetic stalk (Lemma 2.6) is not needed; the weighted statements (AF)/(W), Theorem A', Theorem B, Corollary B1, Propositions 3.3/3.3', Remark 3.4 and Theorems C-E are not formalized. (2) The radii are specialized to ρ = ρ*_Δ. (3) Instead of the series-parallel decomposition (SP) of Duffin, the Lean proof runs the master induction on a multigraph of effective edges and supplies the structural input by Dirac's theorem (a K4-minor-free graph with an edge has a vertex of degree at most 2). (4) Lean works with simple graphs; the paper allows multiple edges. (5) The Tribonacci value 1/ρ*_3 and Lemma 2.3(5) are not formalized."
+  divergences: "(1) Only chromatic weights are formalized, so the target sets reduce to the point-plus-disc sets {1} ∪ closed disc of radius R_{a,b} and the antiferromagnetic stalk (Lemma 2.6) is not needed; the weighted statements (AF)/(W), Theorem A', Theorem B, Corollary B1, Propositions 3.3/3.3', Remark 3.4 and Theorems C-E are not formalized. (2) The radii are specialized to ρ = ρ*_Δ. (3) Instead of the series-parallel decomposition (SP) of Duffin, the Lean proof runs the master induction on a multigraph of effective edges and supplies the structural input by Dirac's theorem (a K4-minor-free graph with an edge has a vertex of degree at most 2). (4) Lean works with simple graphs; the paper allows multiple edges. (5) The Tribonacci value 1/ρ*_3 (Lemma 2.3(4)), Lemma 2.3(5), and the asymptotic evaluation in Lemma 2.3(3) are not formalized. (6) Citation: the docstring of Challenge.lean, which is kept byte-identical to the verified specification, attributes Conjecture 9.5'' to Sokal's 2001 paper; the conjecture is stated in Sokal's 2005 survey, The multivariate Tutte polynomial (alias Potts model) for graphs and matroids, Surveys in Combinatorics 2005, arXiv:math/0503607, which is the reference used in the Research Note and in this metadata."
 
 review:
   status: "self-assessed"
@@ -78,7 +87,7 @@ review:
 alignment:
   namespace: "BHSWConj61"
   statements:
-    - source: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+    - source: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Asymptotic Constant"
       lean: "BHSWConj61.main_target"
       module: "Challenge"
       status: "proved"

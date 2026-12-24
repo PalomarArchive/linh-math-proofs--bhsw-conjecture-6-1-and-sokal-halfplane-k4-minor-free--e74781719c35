@@ -1,4 +1,4 @@
-# Review guide: Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant
+# Review guide: Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Asymptotic Constant
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
@@ -108,19 +108,19 @@ end BHSWConj61
 
 | Lean | Paper |
 |---|---|
-| `BHSWConj61.main_target` | Theorem A (chromatic case) with Lemma 2.3(1)-(3) and Consequence 1 |
+| `BHSWConj61.main_target` | Theorem A (chromatic case) with Lemma 2.3(1), Lemma 2.3(2), the Lambert-W inequality of Lemma 2.3(3), and Consequence 1 |
 | `BHSWConj61.rhoEq` | Equation (0.1) defining ρ*_Δ |
 | `BHSWConj61.psi` | ψ_Δ(ρ) of Lemma 2.3 |
 | `BHSWConj61.exists_unique_rho` | Lemma 2.3(1): ρ*_Δ exists uniquely in (0,1) |
 | `BHSWConj61.inv_rho_lt` | Lemma 2.3(2): 1/ρ*_Δ < Δ - 1 |
-| `BHSWConj61.inv_rho_lt_lambert` | Lemma 2.3(3): 1/ρ*_Δ < (Δ - 1)/W((Δ - 1)/2) |
+| `BHSWConj61.inv_rho_lt_lambert` | Lemma 2.3(3), inequality part only: 1/ρ*_Δ < (Δ - 1)/W((Δ - 1)/2) (the asymptotic evaluation is informal) |
 | `BHSWConj61.chromaticEval` | χ_G(q) = Z_G(q, -1), evaluated at complex q |
 | `BHSWConj61.HasK4Minor` | G has a K4 minor |
 | `BHSWConj61.chromaticEval_ne_zero` | Theorem A: χ_G(q) != 0 for |q - 1| > 1/ρ*_Δ |
 
-- **Formalized scope:** Lean formalizes Theorem A for chromatic polynomials (all edge weights -1): existence and uniqueness of ρ*_Δ in (0,1) (Lemma 2.3(1)), 1/ρ*_Δ < Δ - 1 (Lemma 2.3(2)), the Lambert-W bound (Lemma 2.3(3)), χ_G(q) != 0 for |q - 1| > 1/ρ*_Δ for every finite simple K4-minor-free graph with maximum degree at most Δ, and the consequence χ_G(q) != 0 for Re q > Δ. Checked independently using only the standard axioms.
-- **Mechanization boundary:** Mechanized in Lean (18 modules, sorry-free, standard axioms only): the chromatic case of Theorem A together with Lemma 2.3(1)-(3) and Consequence 1 (Re q > Δ). Proved by hand only: the weighted version of Theorem A under (AF) or (W), Theorem A', Proposition S (Propositions 3.3 and 3.3'), Theorem B and Corollary B1, Remark 3.4, Theorem C (subcubic SPQR reduction), Theorem D (weighted Wheatstone bridge) with Corollary D1, Theorem E (prisms and Möbius ladders) with Corollary E1, Lemma 2.3(4)-(5) and Consequence 2.
-- **Statement divergences from source paper:** (1) Only chromatic weights are formalized, so the target sets reduce to the point-plus-disc sets {1} ∪ closed disc of radius R_{a,b} and the antiferromagnetic stalk (Lemma 2.6) is not needed; the weighted statements (AF)/(W), Theorem A', Theorem B, Corollary B1, Propositions 3.3/3.3', Remark 3.4 and Theorems C-E are not formalized. (2) The radii are specialized to ρ = ρ*_Δ. (3) Instead of the series-parallel decomposition (SP) of Duffin, the Lean proof runs the master induction on a multigraph of effective edges and supplies the structural input by Dirac's theorem (a K4-minor-free graph with an edge has a vertex of degree at most 2). (4) Lean works with simple graphs; the paper allows multiple edges. (5) The Tribonacci value 1/ρ*_3 and Lemma 2.3(5) are not formalized.
+- **Formalized scope:** Lean formalizes Theorem A for chromatic polynomials (all edge weights -1): existence and uniqueness of ρ*_Δ in (0,1) (Lemma 2.3(1)), 1/ρ*_Δ < Δ - 1 (Lemma 2.3(2)), the Lambert-W inequality 1/ρ*_Δ < (Δ - 1)/W((Δ - 1)/2) (the inequality part of Lemma 2.3(3); its asymptotic evaluation is not formalized), χ_G(q) != 0 for |q - 1| > 1/ρ*_Δ for every finite simple K4-minor-free graph with maximum degree at most Δ, and the consequence χ_G(q) != 0 for Re q > Δ. Checked independently using only the standard axioms.
+- **Mechanization boundary:** Mechanized in Lean (18 modules, sorry-free, standard axioms only): the chromatic case of Theorem A together with Lemma 2.3(1), Lemma 2.3(2), the Lambert-W inequality 1/ρ*_Δ < (Δ - 1)/W((Δ - 1)/2) of Lemma 2.3(3), and Consequence 1 (Re q > Δ). Informal only (proved in the Research Note, not machine-checked): the sharpness argument for the leading constant 1, namely the asymptotic evaluation (Δ - 1)/W((Δ - 1)/2) = (1 + o(1))Δ/ln Δ in Lemma 2.3(3) and the matching K_{2,k} lower bound quoted from Brown-Hickman-Sokal-Wagner, Corollary 5.2; Lemma 2.3(4)-(5) and Consequence 2, including the uniform bound with C = 2; the weighted version of Theorem A under (AF) or (W), Theorem A', Proposition S (Propositions 3.3 and 3.3'), Theorem B and Corollary B1, Remark 3.4, Theorem C (subcubic SPQR reduction), Theorem D (weighted Wheatstone bridge) with Corollary D1, and Theorem E (prisms and Möbius ladders) with Corollary E1.
+- **Statement divergences from source paper:** (1) Only chromatic weights are formalized, so the target sets reduce to the point-plus-disc sets {1} ∪ closed disc of radius R_{a,b} and the antiferromagnetic stalk (Lemma 2.6) is not needed; the weighted statements (AF)/(W), Theorem A', Theorem B, Corollary B1, Propositions 3.3/3.3', Remark 3.4 and Theorems C-E are not formalized. (2) The radii are specialized to ρ = ρ*_Δ. (3) Instead of the series-parallel decomposition (SP) of Duffin, the Lean proof runs the master induction on a multigraph of effective edges and supplies the structural input by Dirac's theorem (a K4-minor-free graph with an edge has a vertex of degree at most 2). (4) Lean works with simple graphs; the paper allows multiple edges. (5) The Tribonacci value 1/ρ*_3 (Lemma 2.3(4)), Lemma 2.3(5), and the asymptotic evaluation in Lemma 2.3(3) are not formalized. (6) Citation: the docstring of Challenge.lean, which is kept byte-identical to the verified specification, attributes Conjecture 9.5" to Sokal's 2001 paper; the conjecture is stated in Sokal's 2005 survey, The multivariate Tutte polynomial (alias Potts model) for graphs and matroids, Surveys in Combinatorics 2005, arXiv:math/0503607, which is the reference used in the Research Note and in this metadata.
 
 ## 3. Proof architecture and module map
 
@@ -154,6 +154,7 @@ Total Lean source: **19 modules** (**3,484 lines**).
 
 - **Static forbidden-token scan:** `files=19 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`fc4f59e577`), `plausible` (`054b228ce0`), `LeanSearchClient` (`4fb58e749e`), `importGraph` (`8370c640af`), `proofwidgets` (`2f0f3520da`), `aesop` (`66ff77cf0c`), `Qq` (`ff055a2fcc`), `batteries` (`b4b25a3886`), `Cli` (`50810f72af`)
 
 ## 5. Trust base and axioms

@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,xcolor,tikz}
@@ -8,7 +8,7 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries Chromatic roots of bounded-degree series--parallel graphs}\\[3pt]
-{\large Overview: the Brown--Hickman--Sokal--Wagner conjecture with the sharp constant}\\[4pt]
+{\large Overview: the Brown--Hickman--Sokal--Wagner conjecture with the sharp asymptotic constant}\\[4pt]
 Linh V. H. Le
 \end{center}
 
@@ -20,7 +20,7 @@ Every chromatic root $q$ of a $K_4$-minor-free graph of maximum degree at most $
 \[
 |q-1|\le\frac1{\rho^\star_\Delta}<\min\Big(\Delta-1,\ \frac{\Delta-1}{W((\Delta-1)/2)}\Big)=(1+o(1))\frac{\Delta}{\ln\Delta}.
 \]
-This proves Conjecture~6.1 of Brown, Hickman, Sokal and Wagner (2001) with the optimal constant, since $K_{2,k}$ has roots with $|z-1|=(1+o(1))k/\ln k$. It also gives the $K_4$-minor-free case of Sokal's Conjecture~9.5$''$: $\chi_G(q)\ne0$ for $\operatorname{Re}q>\Delta$. For $\Delta=3$ the radius is the Tribonacci constant $1.8393\ldots$. As a statement about Potts weights satisfying (AF) or (W), the radius $1/\rho^\star_\Delta$ is exact.
+This proves Conjecture~6.1 of Brown, Hickman, Sokal and Wagner (2001), which asks for a uniform bound $|z-1|\le Ck/\log k$: it holds with $C=2$, since $1/\rho^\star_k<2k/\ln k$ for all $k\ge3$ (and trivially for $k=2$). The optimal asymptotic leading constant is $1$, since $K_{2,k}$ has roots with $|z-1|=(1+o(1))k/\ln k$; these roots even have $|z-1|>k/\ln k$ for all large $k$, so the uniform bound with $C=1$ is false. It also gives the $K_4$-minor-free case of Sokal's Conjecture~9.5$''$: $\chi_G(q)\ne0$ for $\operatorname{Re}q>\Delta$. For $\Delta=3$ the radius is the Tribonacci constant $1.8393\ldots$. For Potts models in the edge-weight class of the main theorem (each weight real antiferromagnetic, $-1\le v_e\le0$, or satisfying the transmissivity bound $|v_e/(q+v_e)|\le|q-1|^{-2}$), the radius $1/\rho^\star_\Delta$ is exact.
 
 \paragraph{Prior barrier.} Royle and Sokal (2015) bounded the roots by $(\Lambda-1)/\log2$, where $\Lambda$ is the maxmaxflow. This is linear in $\Delta$, and no sublinear bound holds in terms of $\Lambda$ alone. Their radii depend on the flow between the terminals, and that grading cannot see degrees.
 
@@ -46,5 +46,5 @@ which is a single application of Cauchy--Schwarz. The threshold $\rho^\star_\Del
 
 \paragraph{Further results.} A ring of copies of $K_{2,k-1}$ has chromatic roots farther from $1$ than those of $K_{2,k}$, so the suggestion of the same authors that $K_{2,k}$ is extremal fails for every $k\ge3$. Via SPQR trees, the subcubic case of Conjecture~9.5$''$ reduces to a weighted bound on 3-connected cubic bricks. The weighted brick bound is proved for $K_4$, which settles $\operatorname{Re}q>3$ for all subcubic graphs whose 3-connected components are $K_4$. For prisms and M\"obius ladders the chromatic brick bound $|t_{B-e}|<\frac32$ is proved, which settles $\operatorname{Re}q>3$ for series--parallel compositions of these bricks.
 
-\paragraph{Trust boundary.} The chromatic case of the main theorem is formalized in Lean: existence and uniqueness of $\rho^\star_\Delta$, the two upper bounds, the zero-free region and the half-plane consequence. The weighted statements, the sharpness constructions and the subcubic brick theorems are proved by hand, with no computer assistance.
+\paragraph{AI assistance and trust boundary.} AI language models (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, Gemini Helium) developed all the informal proofs and the Lean formalization, and drafted the text. Lean checks: existence and uniqueness of $\rho^\star_\Delta$, $1/\rho^\star_\Delta<\Delta-1$, the Lambert-$W$ inequality $1/\rho^\star_\Delta<(\Delta-1)/W((\Delta-1)/2)$, the chromatic zero-free region and the half-plane consequence. Informal only (no computer calculation in any step): the asymptotics $(\Delta-1)/W((\Delta-1)/2)=(1+o(1))\Delta/\ln\Delta$ and the $K_{2,k}$ lower bound, the uniform $C=2$ bound, the weighted statements, the sharpness constructions and the subcubic brick theorems.
 \end{document}

@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Constant"
+title: "Chromatic Roots of Bounded-Degree Series–Parallel Graphs: The Brown–Hickman–Sokal–Wagner Conjecture with the Sharp Asymptotic Constant"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Brown, Hickman, Sokal and Wagner conjectured in 2001 that the chromatic roots of every series-parallel graph of maximum degree k lie in a disc |z - 1| <= Ck/log k. We prove this with the optimal constant. For every Δ >= 3, every chromatic root q of a K4-minor-free graph of maximum degree at most Δ satisfies |q - 1| <= 1/ρ*_Δ, where ρ*_Δ is an explicit algebraic threshold with 1/ρ*_Δ = (1 + o(1)) Δ/ln Δ; the graphs K_2,k show that the constant 1 cannot be lowered. In particular χ_G(q) != 0 whenever Re q > Δ, which is the K4-minor-free case of Sokal's Conjecture 9.5\". The radius is exact for the weighted Potts model. The proof runs the Royle-Sokal transmissivity induction with radii graded by the degrees of both terminals through geometric means, which works because the parallel law is log-convex by Cauchy-Schwarz. We also reduce the subcubic case of Conjecture 9.5\" to a condition on 3-connected cubic bricks, verify it for K4, and settle the half-plane statement for series-parallel compositions of prisms and Möbius ladders."
+abstract: "Brown, Hickman, Sokal and Wagner conjectured in 2001 that for some universal constant C the chromatic roots of every series-parallel graph of maximum degree k lie in |z - 1| <= Ck/log k. We prove this with C = 2 and with the optimal asymptotic leading constant 1: for Δ >= 3, the chromatic roots q of K4-minor-free graphs of maximum degree at most Δ satisfy |q - 1| <= 1/ρ*_Δ for an explicit algebraic threshold ρ*_Δ with 1/ρ*_Δ = (1 + o(1)) Δ/ln Δ; K_2,k shows that 1 cannot be lowered and that C = 1 fails. In particular χ_G(q) != 0 whenever Re q > Δ, the K4-minor-free case of Sokal's Conjecture 9.5\". The radius is exact for the Potts edge-weight class of Theorem A (real antiferromagnetic or (W) weights). The proof grades the radii of the Royle-Sokal transmissivity induction by both terminal degrees via geometric means and Cauchy-Schwarz log-convexity. We also reduce the subcubic case of Conjecture 9.5\" to 3-connected cubic bricks, verify it for K4, and settle the half-plane statement for series-parallel compositions of prisms and Möbius ladders."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/bhsw-conjecture-6-1-and-sokal-halfplane-k4-minor-free"
-date-released: "2026-12-23"
+date-released: "2026-12-24"
 doi: "10.5281/zenodo.25552281"
 identifiers:
   - type: doi
